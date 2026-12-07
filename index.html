@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Погода</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <h1>Погода</h1>
+
+    <form id="search-form" class="search">
+      <div class="search-field">
+        <input id="city-input" type="search" placeholder="Найти город" autocomplete="off">
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </div>
+      <button type="submit">Найти</button>
+      <button type="button" id="locate-btn">📍 Где я</button>
+    </form>
+
+    <p id="status" class="status" hidden></p>
+
+    <main id="content" hidden>
+
+      <section class="hero">
+        <h2 id="place-name"></h2>
+        <p id="place-meta"></p>
+
+        <div class="now">
+          <span id="now-icon" class="now-icon"></span>
+          <span id="temp-now" class="temp"></span>
+          <div>
+            <p id="cond" class="cond"></p>
+            <p id="feels"></p>
+            <p id="hilo"></p>
+          </div>
+        </div>
+
+        <dl id="metrics" class="metrics"></dl>
+      </section>
+
+      <h3>Ближайшие 24 часа</h3>
+      <ol id="hourly" class="hourly"></ol>
+
+      <h3>Прогноз на неделю</h3>
+      <ol id="daily" class="daily"></ol>
+    </main>
+
+    <footer>
+      Данные погоды: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, лицензия CC BY 4.0.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

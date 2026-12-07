@@ -1,0 +1,199 @@
+:root {
+  --bg: #edf1f4;
+  --card: #ffffff;
+  --ink: #12222c;
+  --muted: #566772;
+  --line: #d5dde3;
+  --accent: #1b64d8;
+  --danger: #b3261e;
+
+  --sky: #cfe5f6;
+  --sky-ink: #0f2a3d;
+}
+
+body[data-sky="night"] { --sky: #1c2b4d; --sky-ink: #e9eefb; }
+body[data-sky="cloud"] { --sky: #dce2e7; --sky-ink: #1b2a33; }
+body[data-sky="fog"]   { --sky: #e0e3e3; --sky-ink: #212b2b; }
+body[data-sky="rain"]  { --sky: #bfcfdc; --sky-ink: #12222e; }
+body[data-sky="snow"]  { --sky: #e6eef5; --sky-ink: #19293a; }
+body[data-sky="storm"] { --sky: #474c61; --sky-ink: #f2f3f8; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+h1 { margin: 0 0 16px; font-size: 1.4rem; }
+h3 { margin: 28px 0 10px; }
+
+.search { display: flex; gap: 8px; }
+
+.search-field { position: relative; flex: 1; }
+
+.search input,
+.search > button {
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.search input { width: 100%; padding: 0 14px; }
+.search > button { padding: 0 16px; cursor: pointer; }
+
+.search > button[type="submit"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 6px 0 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.suggestions button {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestions button:hover { background: var(--bg); }
+.suggestions small { margin-left: 6px; color: var(--muted); }
+
+.status {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.status.error { border-color: var(--danger); color: var(--danger); }
+
+.status button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hero {
+  margin-top: 16px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--sky);
+  color: var(--sky-ink);
+}
+
+.hero h2 { margin: 0; font-size: 2rem; }
+.hero p { margin: 4px 0 0; }
+
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 20px 0;
+}
+
+.now-icon { font-size: 4.5rem; line-height: 1; }
+.temp { font-size: 5rem; font-weight: 300; line-height: 1; }
+.cond { font-size: 1.4rem; font-weight: 500; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.metric {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.metric dt { font-size: 0.75rem; text-transform: uppercase; opacity: 0.75; }
+.metric dd { margin: 2px 0 0; font-weight: 500; }
+
+.hourly,
+.daily {
+  margin: 0;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.hourly {
+  display: flex;
+  gap: 4px;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.hour {
+  flex: 0 0 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border-radius: 10px;
+}
+
+.hour.is-now { background: var(--bg); }
+.hour .icon { font-size: 1.6rem; }
+
+.daily { padding: 0 12px; }
+
+.day {
+  display: grid;
+  grid-template-columns: 1fr 2rem 3rem auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.day:first-child { border-top: 0; }
+.day .icon { font-size: 1.5rem; }
+.temps { text-align: right; white-space: nowrap; }
+
+.rain { min-height: 1.2em; font-size: 0.75rem; color: var(--accent); }
+
+footer { margin-top: 32px; color: var(--muted); font-size: 0.8125rem; }
